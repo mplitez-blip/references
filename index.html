@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
+  <title>Research References — Khan Academy, Mastery Learning &amp; Distance Education</title>
+  <meta name="description" content="Curated bibliography of 19 scholarly articles, policy documents, and practice resources on Khan Academy, mastery learning, learner autonomy, and distance education.">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a href="#main-heading" class="skip-link">Skip to references</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-copy">
+        <p class="eyebrow">Curated Bibliography</p>
+        <h1 id="main-heading" tabindex="-1">Research References</h1>
+        <p class="subtitle">
+          Sources on Khan Academy integration, mastery learning, learner self-regulation, and distance education in the Philippines and beyond.
+        </p>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="icon-button">
+          <span class="theme-icon theme-icon-light" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-dark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </span>
+          <span class="theme-label theme-label-to-dark"><span class="visually-hidden">Switch to </span>Dark theme</span>
+          <span class="theme-label theme-label-to-light"><span class="visually-hidden">Switch to </span>Light theme</span>
+        </button>
+
+        <button type="button" id="print-btn" class="action-button">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect width="12" height="8" x="6" y="14"></rect>
+          </svg>
+          <span>Print / PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="controls-panel" aria-label="Filter and sort references">
+      <search class="search-row">
+        <div class="search-field">
+          <label for="ref-search" class="search-label">Search references</label>
+          <div class="search-input-wrap">
+            <svg class="search-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              type="search"
+              id="ref-search"
+              name="q"
+              placeholder="Filter by author, title, year, journal, or topic…"
+              autocomplete="off"
+            >
+          </div>
+        </div>
+
+        <div class="sort-field">
+          <label for="ref-sort" class="search-label">Sort order</label>
+          <select id="ref-sort" name="sort">
+            <option value="alpha">Alphabetical (A–Z)</option>
+            <option value="newest">Year (Newest first)</option>
+            <option value="oldest">Year (Oldest first)</option>
+            <option value="original">Original list order</option>
+          </select>
+        </div>
+      </search>
+
+      <div class="filter-bar">
+        <div class="filter-pills" role="group" aria-label="Category filter">
+          <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All <span class="pill-count">19</span></button>
+          <button type="button" class="filter-pill" data-filter="academic" aria-pressed="false">Academic &amp; Research <span class="pill-count">8</span></button>
+          <button type="button" class="filter-pill" data-filter="policy" aria-pressed="false">Policy &amp; DepEd <span class="pill-count">3</span></button>
+          <button type="button" class="filter-pill" data-filter="practice" aria-pressed="false">News &amp; Practice <span class="pill-count">8</span></button>
+        </div>
+
+        <div class="bulk-actions">
+          <p id="results-status" class="results-status">Showing 19 of 19 references</p>
+          <p id="results-live" class="visually-hidden" role="status" aria-live="polite"></p>
+          <span class="copy">
+            <button type="button" id="copy-all-btn" class="action-button">
+              <svg class="icon-copy" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+              </svg>
+              <svg class="icon-check" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Copy all visible</span>
+            </button>
+            <span class="copy-tip" role="status"></span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="list-heading">
+      <h2 id="list-heading" class="visually-hidden">Reference List</h2>
+
+      <ol id="ref-list" class="ref-list" role="list">
+        <li class="ref-card" id="ref-avvisati-2023" data-category="policy" data-year="2023" data-author="avvisati" data-order="1">
+          <div class="ref-meta">
+            <span class="badge badge-policy">Policy &amp; DepEd</span>
+            <span class="badge badge-year">2023</span>
+            <a class="ref-anchor" href="#ref-avvisati-2023" aria-label="Permalink to Avvisati and Ilizaliturri (2023)">#</a>
+          </div>
+          <p class="ref-citation" id="cite-avvisati-2023">
+            Avvisati, F. &amp; Ilizaliturri, R. (2023). <em>PISA 2022 Results (Volume I and II) Country Notes: Philippines</em>.
+            <a class="ref-url" href="https://www.oecd.org/en/publications/pisa-2022-results-volume-i-and-ii-country-notes_ed6fbcc5-en/philippines_a0882a2d-en.html" target="_blank" rel="noopener noreferrer">https://www.oecd.org/en/publications/pisa-2022-results-volume-i-and-ii-country-notes_ed6fbcc5-en/philippines_a0882a2d-en.html</a>
+          </p>
+          <div class="ref-actions">
+            <a class="source-link" href="https://www.oecd.org/en/publications/pisa-2022-results-volume-i-and-ii-country-notes_ed6fbcc5-en/philippines_a0882a2d-en.html" target="_blank" rel="noopener noreferrer">
+              <span>Open source</span>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              <span class="visually-hidden">(opens in new tab)</span>
+            </a>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cite-avvisati-2023" aria-label="Copy citation for Avvisati &amp; Ilizaliturri (2023)">
+                <svg class="icon-copy" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="icon-check" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Copy citation</span>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+        </li>
+
+        <li class="ref-card" id="ref-balancio-2024" data-category="practice" data-year="2024" data-author="balancio" data-order="2">
+          <div class="ref-meta">
+            <span class="badge badge-practice">News &amp; Practice</span>
+            <span class="badge badge-year">2024</span>
+            <a class="ref-anchor" href="#ref-balancio-2024" aria-label="Permalink to Balancio (2024)">#</a>
+          </div>
+          <p class="ref-citation" id="cite-balancio-2024">
+            Balancio, J. (2024, October 26). DepEd partners with Khan Academy Philippines to ensure kids’ mastery of subjects | ABS-CBN News. <em>ABS-CBN</em>.
+            <a class="ref-url" href="https://www.abs-cbn.com/news/2024/8/2/deped-partners-with-khan-academy-philippines-to-ensure-kids-mastery-of-subjects-1842" target="_blank" rel="noopener noreferrer">https://www.abs-cbn.com/news/2024/8/2/deped-partners-with-khan-academy-philippines-to-ensure-kids-mastery-of-subjects-1842</a>
+          </p>
+          <div class="ref-actions">
+            <a class="source-link" href="https://www.abs-cbn.com/news/2024/8/2/deped-partners-with-khan-academy-philippines-to-ensure-kids-mastery-of-subjects-1842" target="_blank" rel="noopener noreferrer">
+              <span>Open source</span>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              <span class="visually-hidden">(opens in new tab)</span>
+            </a>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cite-balancio-2024" aria-label="Copy citation for Balancio (2024)">
+                <svg class="icon-copy" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="icon-check" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Copy citation</span>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+        </li>
+
+        <li class="ref-card" id="ref-bhaw-2024" data-category="academic" data-year="2024" data-author="bhaw" data-order="3">
+          <div class="ref-meta">
+            <span class="badge badge-academic">Academic &amp; Research</span>
+            <span class="badge badge-year">2024</span>
+            <a class="ref-anchor" href="#ref-bhaw-2024" aria-label="Permalink to Bhaw, Hungwe, and Kriek (2024)">#</a>
+          </div>
+          <p class="ref-citation" id="cite-bhaw-2024">
+            Bhaw, N., Hungwe, R., &amp; Kriek, J. (2024). A study on the impact of Khan Academy videos: Enhancing Grade 11 thermodynamics learning in a rural high school. <em>Science Education International</em>, 35(2), 163–172.
+            <a class="ref-url" href="https://doi.org/10.33828/sei.v35.i2.10" target="_blank" rel="noopener noreferrer">https://doi.org/10.33828/sei.v35.i2.10</a>
+          </p>
+          <div class="ref-actions">
+            <a class="source-link" href="https://doi.org/10.33828/sei.v35.i2.10" target="_blank" rel="noopener noreferrer">
+              <span>Open DOI</span>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              <span class="visually-hidden">(opens in new tab)</span>
+            </a>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cite-bhaw-2024" aria-label="Copy citation for Bhaw, Hungwe, &amp; Kriek (2024)">
+                <svg class="icon-copy" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="icon-check" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Copy citation</span>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+        </li>
+
+        <li class="ref-card" id="ref-brame-2016" data-category="academic" data-year="2016" data-author="brame" data-order="4">
+          <div class="ref-meta">
+            <span class="badge badge-academic">Academic &amp; Research</span>
+            <span class="badge badge-year">2016</span>
+            <a class="ref-anchor" href="#ref-brame-2016" aria-label="Permalink to Brame (2016)">#</a>
+          </div>
+          <p class="ref-citation" id="cite-brame-2016">
+            Brame, C. (2016). Effective Educational Videos: Principles and Guidelines for Maximizing Student Learning from Video Content.
+            <a class="ref-url" href="https://www.researchgate.net/publication/309524854_Effective_Educational_Videos_Principles_and_Guidelines_for_Maximizing_Student_Learning_from_Video_Content" target="_blank" rel="noopener noreferrer">https://www.researchgate.net/publication/309524854_Effective_Educational_Videos_Principles_and_Guidelines_for_Maximizing_Student_Learning_from_Video_Content</a>
+          </p>
+          <div class="ref-actions">
+            <a class="source-link" href="https://www.researchgate.net/publication/309524854_Effective_Educational_Videos_Principles_and_Guidelines_for_Maximizing_Student_Learning_from_Video_Content" target="_blank" rel="noopener noreferrer">
+              <span>Open source</span>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              <span class="visually-hidden">(opens in new tab)</span>
+            </a>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cite-brame-2016" aria-label="Copy citation for Brame (2016)">
+                <svg class="icon-copy" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="icon-check" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Copy citation</span>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+        </li>
+
+        <li class="ref-card" id="ref-grimaldi-2026" data-category="practice" data-year="2026" data-author="grimaldi" data-order="5">
+          <div class="ref-meta">
+            <span class="badge badge-practice">News &amp; Practice</span>
+            <span class="badge badge-year">2026</span>
+            <a class="ref-anchor" href="#ref-grimaldi-2026" aria-label="Permalink to Grimaldi (2026)">#</a>
+          </div>
+          <p class="ref-citation" id="cite-grimaldi-2026">
+            Grimaldi, P. (2026, July 6). Multiple studies show Khan Academy drives learning gains: evidence for our platform’s effectiveness. <em>Khan Academy Blog</em>.
+            <a class="ref-url" href="https://blog.khanacademy.org/multiple-studies-show-khan-academy-drives-learning-gains-evidence-for-our-platforms-effectiveness/" target="_blank" rel="noopener noreferrer">https://blog.khanacademy.org/multiple-studies-show-khan-academy-drives-learning-gains-evidence-for-our-platforms-effectiveness/</a>
+          </p>
+          <div class="ref-actions">
+            <a class="source-link" href="https://blog.khanacademy.org/multiple-studies-show-khan-academy-drives-learning-gains-evidence-for-our-platforms-effectiveness/" target="_blank" rel="noopener noreferrer">
+              <span>Open source</span>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              <span class="visually-hidden">(opens in new tab)</span>
+            </a>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cite-grimaldi-2026" aria-label="Copy citation for Grimaldi (2026)">
+                <svg class="icon-copy" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="icon-check" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Copy citation</span>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+        </li>
+
+        <li class="ref-card" id="ref-haberstroh-2025" data-category="practice" data-year="2025" data-author="haberstroh" data-order="6">
+          <div class="ref-meta">
+            <span class="badge badge-practice">News &amp; Practice</span>
+            <span class="badge badge-year">2025</span>
+            <a class="ref-anchor" href="#ref-haberstroh-2025" aria-label="Permalink to Haberstroh (2025)">#</a>
+          </div>
+          <p class="ref-citation" id="cite-haberstroh-2025">
+            Haberstroh, P. (2025, March 26). Integrating Khan Academy into the Classroom and Curriculum. <em>PAUL HABERSTROH</em>.
+            <a class="ref-url" href="https://paulhaberstroh.com/integrating-khan-academy-into-the-classroom-and-curriculum/" target="_blank" rel="noopener noreferrer">https://paulhaberstroh.com/integrating-khan-academy-into-the-classroom-and-curriculum/</a>
+          </p>
+          <div class="ref-actions">
+            <a class="source-link" href="https://paulhaberstroh.com/integrating-khan-academy-into-the-classroom-and-curriculum/" target="_blank" rel="noopener noreferrer">
+              <span>Open source</span>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              <span class="visually-hidden">(opens in new tab)</span>
+            </a>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cite-haberstroh-2025" aria-label="Copy citation for Haberstroh (2025)">
+                <svg class="icon-copy" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="icon-check" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Copy citation</span>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+        </li>
+
+        <li class="ref-card" id="ref-inquirer-2024" data-category="practice" data-year="2024" data-author="inquirer" data-order="8">
+          <div class="ref-meta">
+            <span class="badge badge-practice">News &amp; Practice</span>
+            <span class="badge badge-year">2024</span>
+            <a class="ref-anchor" href="#ref-inquirer-2024" aria-label="Permalink to Inquirer (2024)">#</a>
+          </div>
+          <p class="ref-citation" id="cite-inquirer-2024">
+            Inquirer, P. D. (2024, August 27). The struggle for connection and other challenges in online distance learning. <em>INQUIRER.net</em>.
+            <a class="ref-url" href="https://opinion.inquirer.net/176347/the-struggle-for-connection-and-other-challenges-in-online-distance-learning" target="_blank" rel="noopener noreferrer">https://opinion.inquirer.net/176347/the-struggle-for-connection-and-other-challenges-in-online-distance-learning</a>
+          </p>
+          <div class="ref-actions">
+            <a class="source-link" href="https://opinion.inquirer.net/176347/the-struggle-for-connection-and-other-challenges-in-online-distance-learning" target="_blank" rel="noopener noreferrer">
+              <span>Open source</span>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              <span class="visually-hidden">(opens in new tab)</span>
+            </a>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cite-inquirer-2024" aria-label="Copy citation for Inquirer (2024)">
+                <svg class="icon-copy" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="icon-check" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Copy citation</span>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+        </li>
+
+        <li class="ref-card" id="ref-isidro-2024" data-category="policy" data-year="2024" data-author="isidro" data-order="9">
+          <div class="ref-meta">
+            <span class="badge badge-policy">Policy &amp; DepEd</span>
+            <span class="badge badge-year">2024</span>
+            <a class="ref-anchor" href="#ref-isidro-2024" aria-label="Permalink to Isidro (2024)">#</a>
+          </div>
+          <p class="ref-citation" id="cite-isidro-2024">
+            Isidro, S. J. D. (2024). Harnessing technology for Math Education: The Khan Academy partnership in the Philippines. <em>Department of Education, Division of Bataan</em>.
+          </p>
+          <div class="ref-actions">
+            <span class="no-link-note">No external URL provided</span>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cite-isidro-2024" aria-label="Copy citation for Isidro (2024)">
+                <svg class="icon-copy" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="icon-check" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Copy citation</span>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+        </li>
+
+        <li class="ref-card" id="ref-karimov-2023" data-category="academic" data-year="2023" data-author="karimov" data-order="7">
+          <div class="ref-meta">
+            <span class="badge badge-academic">Academic &amp; Research</span>
+            <span class="badge badge-year">2023</span>
+            <a class="ref-anchor" href="#ref-karimov-2023" aria-label="Permalink to Karimov, Saarela, and Kärkkäinen (2023)">#</a>
+          </div>
+          <p class="ref-citation" id="cite-karimov-2023">
+            Karimov, A., Saarela, M., &amp; Kärkkäinen, T. (2023). The impact of online educational platform on students’ motivation and grades: the case of Khan Academy in the under-resourced communities. <em>Zenodo (CERN European Organization for Nuclear Research)</em>.
+            <a class="ref-url" href="https://doi.org/10.5281/zenodo.8115746" target="_blank" rel="noopener noreferrer">https://doi.org/10.5281/zenodo.8115746</a>
+          </p>
+          <div class="ref-actions">
+            <a class="source-link" href="https://doi.org/10.5281/zenodo.8115746" target="_blank" rel="noopener noreferrer">
+              <span>Open DOI</span>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              <span class="visually-hidden">(opens in new tab)</span>
+            </a>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cite-karimov-2023" aria-label="Copy citation for Karimov, Saarela, &amp; Kärkkäinen (2023)">
+                <svg class="icon-copy" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="icon-check" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Copy citation</span>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+        </li>
+
+        <li class="ref-card" id="ref-kelly-2017" data-category="academic" data-year="2017" data-author="kelly" data-order="10">
+          <div class="ref-meta">
+            <span class="badge badge-academic">Academic &amp; Research</span>
+            <span class="badge badge-year">2017</span>
+            <a class="ref-anchor" href="#ref-kelly-2017" aria-label="Permalink to Kelly and Rutherford (2017)">#</a>
+          </div>
+          <p class="ref-citation" id="cite-kelly-2017">
+            Kelly, D. P., &amp; Rutherford, T. (2017). Khan Academy as supplemental instruction: A controlled study of a computer-based mathematics intervention. <em>The International Review of Research in Open and Distributed Learning</em>, 18(4).
+            <a class="ref-url" href="https://doi.org/10.19173/irrodl.v18i4.2984" target="_blank" rel="noopener noreferrer">https://doi.org/10.19173/irrodl.v18i4.2984</a>
+          </p>
+          <div class="ref-actions">
+            <a class="source-link" href="https://doi.org/10.19173/irrodl.v18i4.2984" target="_blank" rel="noopener noreferrer">
+              <span>Open DOI</span>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              <span class="visually-hidden">(opens in new tab)</span>
+            </a>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cite-kelly-2017" aria-label="Copy citation for Kelly &amp; Rutherford (2017)">
+                <svg class="icon-copy" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="icon-check" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Copy citation</span>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+        </li>
+
+        <li class="ref-card" id="ref-learnlife-2024" data-category="practice" data-year="2024" data-author="learnlife" data-order="11">
+          <div class="ref-meta">
+            <span class="badge badge-practice">News &amp; Practice</span>
+            <span class="badge badge-year">2024</span>
+            <a class="ref-anchor" href="#ref-learnlife-2024" aria-label="Permalink to Learnlife (2024)">#</a>
+          </div>
+          <p class="ref-citation" id="cite-learnlife-2024">
+            Learnlife. (2024, March 22). <em>Nurturing Learner Autonomy in the Classroom: A Guide to the Stages of Autonomy</em>.
+            <a class="ref-url" href="https://blog.learnlife.com/nurturing-learner-autonomy-in-the-classroom" target="_blank" rel="noopener noreferrer">https://blog.learnlife.com/nurturing-learner-autonomy-in-the-classroom</a>
+          </p>
+          <div class="ref-actions">
+            <a class="source-link" href="https://blog.learnlife.com/nurturing-learner-autonomy-in-the-classroom" target="_blank" rel="noopener noreferrer">
+              <span>Open source</span>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              <span class="visually-hidden">(opens in new tab)</span>
+            </a>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cite-learnlife-2024" aria-label="Copy citation for Learnlife (2024)">
+                <svg class="icon-copy" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="icon-check" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Copy citation</span>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+        </li>
+
+        <li class="ref-card" id="ref-martin-2020" data-category="practice" data-year="2020" data-author="martin" data-order="12">
+          <div class="ref-meta">
+            <span class="badge badge-practice">News &amp; Practice</span>
+            <span class="badge badge-year">2020</span>
+            <a class="ref-anchor" href="#ref-martin-2020" aria-label="Permalink to Martin and Martin (2020)">#</a>
+          </div>
+          <p class="ref-citation" id="cite-martin-2020">
+            Martin, K., &amp; Martin, K. (2020, December 5). 5 reasons Distance learning did not meet the needs of learners | Katie Martin. <em>Katie Martin | Informed by Research, Inspired by Practice</em>.
+            <a class="ref-url" href="https://katielmartin.com/2020/07/12/5-reasons-distance-learning-did-not-meet-the-needs-of-learners/" target="_blank" rel="noopener noreferrer">https://katielmartin.com/2020/07/12/5-reasons-distance-learning-did-not-meet-the-needs-of-learners/</a>
+          </p>
+          <div class="ref-actions">
+            <a class="source-link" href="https://katielmartin.com/2020/07/12/5-reasons-distance-learning-did-not-meet-the-needs-of-learners/" target="_blank" rel="noopener noreferrer">
+              <span>Open source</span>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              <span class="visually-hidden">(opens in new tab)</span>
+            </a>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cite-martin-2020" aria-label="Copy citation for Martin &amp; Martin (2020)">
+                <svg class="icon-copy" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="icon-check" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Copy citation</span>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+        </li>
+
+        <li class="ref-card" id="ref-national-university-2026" data-category="practice" data-year="2026" data-author="national university" data-order="13">
+          <div class="ref-meta">
+            <span class="badge badge-practice">News &amp; Practice</span>
+            <span class="badge badge-year">2026</span>
+            <a class="ref-anchor" href="#ref-national-university-2026" aria-label="Permalink to National University and NU Editorial Contributors (2026)">#</a>
+          </div>
+          <p class="ref-citation" id="cite-national-university-2026">
+            National University &amp; NU Editorial Contributors. (2026, June 26). Challenges of distance learning for students. <em>National University</em>.
+            <a class="ref-url" href="https://www.nu.edu/blog/challenges-of-distance-learning-for-students/" target="_blank" rel="noopener noreferrer">https://www.nu.edu/blog/challenges-of-distance-learning-for-students/</a>
+          </p>
+          <div class="ref-actions">
+            <a class="source-link" href="https://www.nu.edu/blog/challenges-of-distance-learning-for-students/" target="_blank" rel="noopener noreferrer">
+              <span>Open source</span>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              <span class="visually-hidden">(opens in new tab)</span>
+            </a>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cite-national-university-2026" aria-label="Copy citation for National University &amp; NU Editorial Contributors (2026)">
+                <svg class="icon-copy" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="icon-check" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Copy citation</span>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+        </li>
+
+        <li class="ref-card" id="ref-regional-memo-2024" data-category="policy" data-year="2024" data-author="regional memorandum" data-order="14">
+          <div class="ref-meta">
+            <span class="badge badge-policy">Policy &amp; DepEd</span>
+            <span class="badge badge-year">2024</span>
+            <a class="ref-anchor" href="#ref-regional-memo-2024" aria-label="Permalink to Regional Memorandum CLMD-2024-1439">#</a>
+          </div>
+          <p class="ref-citation" id="cite-regional-memo-2024">
+            Regional Memorandum CLMD-2024-1439. <em>Updates on the Conduct of the In-Person Training on the Khan Academy for Eastern Visayas Batch 1 Schools</em>.
+            <a class="ref-url" href="https://region8.deped.gov.ph/2024/11/15/november-14-2024-rm-1439-s-2024-updates-on-the-conduct-of-the-in-person-training-on-the-khan-academy-for-eastern-visayas-batch-1-schools/" target="_blank" rel="noopener noreferrer">https://region8.deped.gov.ph/2024/11/15/november-14-2024-rm-1439-s-2024-updates-on-the-conduct-of-the-in-person-training-on-the-khan-academy-for-eastern-visayas-batch-1-schools/</a>
+          </p>
+          <div class="ref-actions">
+            <a class="source-link" href="https://region8.deped.gov.ph/2024/11/15/november-14-2024-rm-1439-s-2024-updates-on-the-conduct-of-the-in-person-training-on-the-khan-academy-for-eastern-visayas-batch-1-schools/" target="_blank" rel="noopener noreferrer">
+              <span>Open memorandum</span>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              <span class="visually-hidden">(opens in new tab)</span>
+            </a>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cite-regional-memo-2024" aria-label="Copy citation for Regional Memorandum CLMD-2024-1439">
+                <svg class="icon-copy" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="icon-check" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Copy citation</span>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+        </li>
+
+        <li class="ref-card" id="ref-guskey-2011" data-category="academic" data-year="2011" data-author="thomas r guskey" data-order="15">
+          <div class="ref-meta">
+            <span class="badge badge-academic">Academic &amp; Research</span>
+            <span class="badge badge-year">2011</span>
+            <a class="ref-anchor" href="#ref-guskey-2011" aria-label="Permalink to Guskey and Jung (2011)">#</a>
+          </div>
+          <p class="ref-citation" id="cite-guskey-2011">
+            Thomas R. Guskey &amp; Lee Ann Jung (2011): Response-to-Intervention and Mastery Learning: Tracing Roots and Seeking Common Ground, <em>The Clearing House: A Journal of Educational Strategies, Issues and Ideas</em>, 84:6, 249-255
+          </p>
+          <div class="ref-actions">
+            <span class="no-link-note">No external URL provided</span>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cite-guskey-2011" aria-label="Copy citation for Thomas R. Guskey &amp; Lee Ann Jung (2011)">
+                <svg class="icon-copy" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="icon-check" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Copy citation</span>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+        </li>
+
+        <li class="ref-card" id="ref-torres-2026" data-category="practice" data-year="2026" data-author="torres" data-order="16">
+          <div class="ref-meta">
+            <span class="badge badge-practice">News &amp; Practice</span>
+            <span class="badge badge-year">2026</span>
+            <a class="ref-anchor" href="#ref-torres-2026" aria-label="Permalink to Torres (2026)">#</a>
+          </div>
+          <p class="ref-citation" id="cite-torres-2026">
+            Torres, P. (2026, April 15). The role of teacher regulatory talk in students’ self-regulation development. <em>My College</em>.
+            <a class="ref-url" href="https://my.chartered.college/research-hub/the-role-of-teacher-regulatory-talk-in-studentsao-self-regulation-development/" target="_blank" rel="noopener noreferrer">https://my.chartered.college/research-hub/the-role-of-teacher-regulatory-talk-in-studentsao-self-regulation-development/</a>
+          </p>
+          <div class="ref-actions">
+            <a class="source-link" href="https://my.chartered.college/research-hub/the-role-of-teacher-regulatory-talk-in-studentsao-self-regulation-development/" target="_blank" rel="noopener noreferrer">
+              <span>Open source</span>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              <span class="visually-hidden">(opens in new tab)</span>
+            </a>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cite-torres-2026" aria-label="Copy citation for Torres (2026)">
+                <svg class="icon-copy" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="icon-check" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Copy citation</span>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+        </li>
+
+        <li class="ref-card" id="ref-wakeford-2019" data-category="academic" data-year="2019" data-author="wakeford" data-order="17">
+          <div class="ref-meta">
+            <span class="badge badge-academic">Academic &amp; Research</span>
+            <span class="badge badge-year">2019</span>
+            <a class="ref-anchor" href="#ref-wakeford-2019" aria-label="Permalink to Wakeford and Rodriguez (2019)">#</a>
+          </div>
+          <p class="ref-citation" id="cite-wakeford-2019">
+            Wakeford, T., &amp; Rodriguez, J.S. (2019). Participatory action research: towards a more fruitful knowledge. <em>ResearchGate</em>.
+            <a class="ref-url" href="https://www.researchgate.net/publication/330352617_Participatory_action_research_towards_a_more_fruitful_knowledge" target="_blank" rel="noopener noreferrer">https://www.researchgate.net/publication/330352617_Participatory_action_research_towards_a_more_fruitful_knowledge</a>
+          </p>
+          <div class="ref-actions">
+            <a class="source-link" href="https://www.researchgate.net/publication/330352617_Participatory_action_research_towards_a_more_fruitful_knowledge" target="_blank" rel="noopener noreferrer">
+              <span>Open source</span>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              <span class="visually-hidden">(opens in new tab)</span>
+            </a>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cite-wakeford-2019" aria-label="Copy citation for Wakeford &amp; Rodriguez (2019)">
+                <svg class="icon-copy" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="icon-check" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Copy citation</span>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+        </li>
+
+        <li class="ref-card" id="ref-winget-2022" data-category="academic" data-year="2022" data-author="winget" data-order="18">
+          <div class="ref-meta">
+            <span class="badge badge-academic">Academic &amp; Research</span>
+            <span class="badge badge-year">2022</span>
+            <a class="ref-anchor" href="#ref-winget-2022" aria-label="Permalink to Winget and Persky (2022)">#</a>
+          </div>
+          <p class="ref-citation" id="cite-winget-2022">
+            Winget, M., &amp; Persky, A. M. (2022). A Practical review of Mastery learning. <em>American Journal of Pharmaceutical Education</em>, 86(10), ajpe8906.
+            <a class="ref-url" href="https://doi.org/10.5688/ajpe8906" target="_blank" rel="noopener noreferrer">https://doi.org/10.5688/ajpe8906</a>
+          </p>
+          <div class="ref-actions">
+            <a class="source-link" href="https://doi.org/10.5688/ajpe8906" target="_blank" rel="noopener noreferrer">
+              <span>Open DOI</span>
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              <span class="visually-hidden">(opens in new tab)</span>
+            </a>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cite-winget-2022" aria-label="Copy citation for Winget &amp; Persky (2022)">
+                <svg class="icon-copy" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="icon-check" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Copy citation</span>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+        </li>
+
+        <li class="ref-card" id="ref-zengin-2017" data-category="academic" data-year="2017" data-author="zengin" data-order="19">
+          <div class="ref-meta">
+            <span class="badge badge-academic">Academic &amp; Research</span>
+            <span class="badge badge-year">2017</span>
+            <a class="ref-anchor" href="#ref-zengin-2017" aria-label="Permalink to Zengin (2017)">#</a>
+          </div>
+          <p class="ref-citation" id="cite-zengin-2017">
+            Zengin, Y. (2017). Investigating the Use of the Khan Academy and Mathematics Software with a Flipped Classroom Approach in Mathematics Teaching. <em>Educational Technology &amp; Society</em>, 20 (2), 89–100.
+          </p>
+          <div class="ref-actions">
+            <span class="no-link-note">No external URL provided</span>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cite-zengin-2017" aria-label="Copy citation for Zengin (2017)">
+                <svg class="icon-copy" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg class="icon-check" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Copy citation</span>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+        </li>
+      </ol>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <p>No references match your current search or filter.</p>
+        <button type="button" id="reset-filters-btn" class="action-button">Reset filters</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Static References Page &bull; 19 curated sources</p>
+      <a href="#main-heading" class="back-to-top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>
